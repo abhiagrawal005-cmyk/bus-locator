@@ -1,0 +1,27 @@
+{
+  "overview": "A full-stack Bus Locator System for college viva demonstration. Three-role app: passengers track live buses on a Leaflet map with ETA and status; admins manage buses, routes, and drivers; drivers submit GPS coordinates and update bus status. GPS simulation runs automatically for demo.",
+  "features": [
+    "Live bus tracking on Leaflet map with animated moving markers",
+    "Three-role system: Passenger, Admin, Driver",
+    "Search buses by route number or destination",
+    "ETA prediction and nearest bus stop calculation",
+    "GPS simulation — buses move automatically along routes",
+    "Admin dashboard to manage buses, routes, and drivers",
+    "Driver GPS coordinate submission and status updates",
+    "Auto-refresh every 3 seconds via TanStack Query polling",
+    "Role-based access control via authorization extension",
+    "Sidebar navigation with responsive layout"
+  ],
+  "category": "productivity",
+  "tags": [
+    "bus-tracking",
+    "maps",
+    "leaflet",
+    "gps",
+    "real-time",
+    "college-project",
+    "dashboard",
+    "three-role"
+  ],
+  "last_updated": "2026-04-24T20:23:42.895Z"
+}

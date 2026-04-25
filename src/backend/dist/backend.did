@@ -1,0 +1,219 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UpdateRoutePayload = 
+ record {
+   destination: text;
+   id: Id;
+   route_number: text;
+   stops: vec RouteStop;
+ };
+type UpdateLocationPayload = 
+ record {
+   accuracy: opt float64;
+   altitude: opt float64;
+   bus_id: Id;
+   lat: float64;
+   lng: float64;
+   timestamp: Timestamp;
+ };
+type UpdateDriverPayload = 
+ record {
+   assigned_bus_id: opt Id;
+   email: text;
+   id: Id;
+   license_number: text;
+   name: text;
+   phone: text;
+ };
+type UpdateBusPayload = 
+ record {
+   capacity: nat;
+   id: Id;
+   license_plate: text;
+   manufacture_year: nat;
+   model: text;
+   route_id: opt Id;
+   status: BusStatus;
+ };
+type Timestamp = int;
+type RouteStop = 
+ record {
+   id: Id;
+   lat: float64;
+   lng: float64;
+   name: text;
+   order: nat;
+ };
+type Route = 
+ record {
+   created_at: Timestamp;
+   destination: text;
+   id: Id;
+   route_number: text;
+   stops: vec RouteStop;
+ };
+type Result_8 = 
+ variant {
+   err: text;
+   ok: EtaResult;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: NearestStopResult;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: Bus;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: Driver;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: LiveLocation;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: Route;
+ };
+type NearestStopResult = 
+ record {
+   distance_metres: float64;
+   stop: BusStop;
+ };
+type LiveLocation = 
+ record {
+   accuracy: opt float64;
+   altitude: opt float64;
+   bus_id: Id;
+   lat: float64;
+   lng: float64;
+   timestamp: Timestamp;
+   updated_at: Timestamp;
+ };
+type Id = text;
+type EtaResult = 
+ record {
+   bus_id: Id;
+   distance_metres: float64;
+   eta_seconds: nat;
+   status: BusStatus;
+   stop_id: Id;
+ };
+type Driver = 
+ record {
+   assigned_bus_id: opt Id;
+   created_at: Timestamp;
+   email: text;
+   id: Id;
+   identity: principal;
+   license_number: text;
+   name: text;
+   phone: text;
+ };
+type CreateRoutePayload = 
+ record {
+   destination: text;
+   route_number: text;
+   stops: vec RouteStop;
+ };
+type CreateDriverPayload = 
+ record {
+   email: text;
+   identity: principal;
+   license_number: text;
+   name: text;
+   phone: text;
+ };
+type CreateBusPayload = 
+ record {
+   capacity: nat;
+   license_plate: text;
+   manufacture_year: nat;
+   model: text;
+ };
+type BusStop = 
+ record {
+   created_at: Timestamp;
+   id: Id;
+   lat: float64;
+   lng: float64;
+   name: text;
+   order_in_route: nat;
+   route_id: Id;
+ };
+type BusStatus = 
+ variant {
+   ArrivingSoon;
+   Delayed;
+   OffDuty;
+   OnTime;
+ };
+type Bus = 
+ record {
+   capacity: nat;
+   created_at: Timestamp;
+   id: Id;
+   license_plate: text;
+   manufacture_year: nat;
+   model: text;
+   route_id: opt Id;
+   status: BusStatus;
+ };
+/// main.mo — Composition root for the Bus Locator System.
+/// Wires stable state containers and includes all mixins.
+/// NO business logic lives here — only state declarations and mixin inclusion.
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  assign_bus_to_route: (bus_id: Id, route_id: opt Id) -> (Result_3);
+  calculate_eta: (bus_id: Id, stop_id: Id) -> (Result_8) query;
+  create_bus: (payload: CreateBusPayload) -> (Result_3);
+  create_driver: (payload: CreateDriverPayload) -> (Result_2);
+  create_route: (payload: CreateRoutePayload) -> (Result);
+  delete_bus: (bus_id: Id) -> (Result_7);
+  delete_driver: (driver_id: Id) -> (Result_7);
+  delete_route: (route_id: Id) -> (Result_7);
+  getCallerUserRole: () -> (UserRole) query;
+  get_bus: (bus_id: Id) -> (Result_3) query;
+  get_live_location: (bus_id: Id) -> (Result_1) query;
+  get_nearest_bus_stop: (lat: float64, lng: float64) -> (Result_6) query;
+  get_route: (route_id: Id) -> (Result) query;
+  isCallerAdmin: () -> (bool) query;
+  list_buses: () -> (vec Bus) query;
+  list_drivers: () -> (vec Driver) query;
+  list_live_locations: () -> (vec LiveLocation) query;
+  list_routes: () -> (vec Route) query;
+  seed_sample_data: () -> (Result_5);
+  simulate_gps_updates: () -> (Result_4);
+  update_bus: (payload: UpdateBusPayload) -> (Result_3);
+  update_bus_status: (bus_id: Id, status: BusStatus) -> (Result_3);
+  update_driver: (payload: UpdateDriverPayload) -> (Result_2);
+  update_live_location: (payload: UpdateLocationPayload) -> (Result_1);
+  update_route: (payload: UpdateRoutePayload) -> (Result);
+}

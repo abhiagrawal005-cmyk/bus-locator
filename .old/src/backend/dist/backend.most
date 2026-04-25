@@ -1,0 +1,102 @@
+// Version: 1.0.0
+type BusStatus__348007722 = {#ArrivingSoon; #Delayed; #OffDuty; #OnTime};
+type BusStop__587858191 =
+  {
+    created_at : Timestamp__301639476;
+    id : Id__389469852;
+    lat : Float;
+    lng : Float;
+    name : Text;
+    order_in_route : Nat;
+    route_id : Id__389469852
+  };
+type Bus__669540651 =
+  {
+    capacity : Nat;
+    created_at : Timestamp__301639476;
+    id : Id__389469852;
+    license_plate : Text;
+    manufacture_year : Nat;
+    model : Text;
+    route_id : ?Id__389469852;
+    status : BusStatus__348007722
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Driver__602359928 =
+  {
+    assigned_bus_id : ?Id__389469852;
+    created_at : Timestamp__301639476;
+    email : Text;
+    id : Id__389469852;
+    identity : Principal;
+    license_number : Text;
+    name : Text;
+    phone : Text
+  };
+type Id__389469852 = Text;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LiveLocation__641959170 =
+  {
+    accuracy : ?Float;
+    altitude : ?Float;
+    bus_id : Id__389469852;
+    lat : Float;
+    lng : Float;
+    timestamp : Timestamp__301639476;
+    updated_at : Timestamp__301639476
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RouteStop__482117834 =
+  {id : Id__389469852; lat : Float; lng : Float; name : Text; order : Nat};
+type Route__198970670 =
+  {
+    created_at : Timestamp__301639476;
+    destination : Text;
+    id : Id__389469852;
+    route_number : Text;
+    stops : [RouteStop__482117834]
+  };
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable buses :
+    {
+      var root : Node__46230540<Id__389469852, Bus__669540651>;
+      var size : Nat__490723111
+    };
+  stable drivers :
+    {
+      var root : Node__46230540<Id__389469852, Driver__602359928>;
+      var size : Nat__490723111
+    };
+  stable locations :
+    {
+      var root : Node__46230540<Id__389469852, LiveLocation__641959170>;
+      var size : Nat__490723111
+    };
+  stable routes :
+    {
+      var root : Node__46230540<Id__389469852, Route__198970670>;
+      var size : Nat__490723111
+    };
+  stable stops :
+    {
+      var root : Node__46230540<Id__389469852, BusStop__587858191>;
+      var size : Nat__490723111
+    }
+};
